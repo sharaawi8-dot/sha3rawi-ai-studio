@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHA3RAWI AI STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b1020;color:white;
+ font-family:Arial,sans-serif;padding:18px;
+}
+header{text-align:center;padding:25px 5px}
+.logo{font-size:30px;font-weight:bold;color:#46e6a0}
+header p{color:#aab4c9}
+h2{font-size:19px}
+.card{
+ background:#151e32;border:1px solid #293750;
+ border-radius:15px;padding:17px;margin:13px 0;
+}
+label{display:block;margin:12px 0 7px;color:#cbd5e1}
+input,select,textarea{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #34435d;background:#0b1427;
+ color:white;font-size:15px;
+}
+textarea{height:100px;resize:vertical}
+button{
+ width:100%;padding:14px;border:0;border-radius:10px;
+ background:#25c98a;color:#071b17;
+ font-weight:bold;font-size:16px;margin-top:13px;
+}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool{
+ background:#1d2940;padding:17px 8px;
+ border-radius:12px;text-align:center;
+ border:1px solid #34435d;
+}
+.tool span{font-size:25px;display:block;margin-bottom:8px}
+small{color:#9baac1}
+#result{color:#46e6a0;line-height:1.8}
+footer{text-align:center;color:#8492aa;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SHA3RAWI AI STUDIO</div>
+<p>استوديو صناعة المحتوى بالذكاء الاصطناعي</p>
+</header>
+
+<div class="card">
+<h2>🎬 إنشاء مشروع جديد</h2>
+
+<label>اسم المشروع</label>
+<input id="project" placeholder="اكتب اسم مشروعك">
+
+<label>نوع المحتوى</label>
+<select id="type">
+<option>فيديو تيك توك</option>
+<option>فيديو يوتيوب</option>
+<option>فيديو فيسبوك</option>
+<option>إعلان تجاري</option>
+<option>فيديو تعليمي</option>
+<option>حكاية دينية</option>
+</select>
+
+<label>وصف الفيديو والفكرة</label>
+<textarea id="idea" placeholder="اكتب فكرتك هنا..."></textarea>
+
+<label>مدة الفيديو</label>
+<select id="duration">
+<option>30 ثانية</option>
+<option>60 ثانية</option>
+<option>90 ثانية</option>
+<option>3 دقائق</option>
+<option>5 دقائق</option>
+</select>
+
+<button onclick="createProject()">إنشاء خطة الفيديو 🚀</button>
+</div>
+
+<div class="card">
+<h2>🧰 أدوات الاستوديو</h2>
+<div class="tools">
+<div class="tool"><span>✍️</span>كتابة السكريبت</div>
+<div class="tool"><span>🖼️</span>إنشاء الصور</div>
+<div class="tool"><span>🎥</span>صناعة الفيديو</div>
+<div class="tool"><span>🎙️</span>التعليق الصوتي</div>
+<div class="tool"><span>🎵</span>الموسيقى</div>
+<div class="tool"><span>✂️</span>المونتاج</div>
+</div>
+</div>
+
+<div class="card">
+<h2>📋 نتيجة المشروع</h2>
+<div id="result">ستظهر خطة مشروعك هنا.</div>
+</div>
+
+<div class="card">
+<h2>🤖 ربط أدوات الذكاء الاصطناعي</h2>
+<p>سيتم تجهيز وصلات للأدوات الخارجية ومقدمي خدمات الذكاء الاصطناعي، مع دعم الخدمات المجانية عند توفرها.</p>
+<small>الربط الفعلي يحتاج إعداد خدمات وواجهات API.</small>
+</div>
+
+<footer>
+SHA3RAWI AI STUDIO © 2026
+</footer>
+
+<script>
+function createProject(){
+ const name=document.getElementById('project').value;
+ const idea=document.getElementById('idea').value;
+ const type=document.getElementById('type').value;
+ const duration=document.getElementById('duration').value;
+
+ if(!idea.trim()){
+ alert('اكتب فكرة الفيديو أولاً');
+ return;
+ }
+
+ document.getElementById('result').innerHTML=
+ '<h3>تم تجهيز بيانات المشروع ✅</h3>'+
+ '<b>الاسم:</b> '+escapeHTML(name||'مشروع جديد')+'<br>'+
+ '<b>النوع:</b> '+escapeHTML(type)+'<br>'+
+ '<b>المدة:</b> '+escapeHTML(duration)+'<br>'+
+ '<b>الفكرة:</b> '+escapeHTML(idea)+'<br><br>'+
+ 'هذه بيانات المشروع الأولية. الخطوة التالية هي ربط محرك توليد السكريبت والفيديو.';
+}
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,function(c){
+ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+ });
+}
+</script>
+</body>
+</html>
